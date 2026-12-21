@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuro básica, acompañar en vivo</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+[hidden]{display:none!important}h1{font-size:24px}h2{font-size:22px}
+.t{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:14px 24px;background:#0F1923;color:#EEF2F6}
+#est{font:700 15px/1.3 var(--sans);display:flex;align-items:center;gap:8px}#est::before{content:'';width:9px;height:9px;border-radius:50%;background:#8FA3B6}#est.si::before{background:#6FCF8A}#est.mal::before{background:#E5737A}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:24px;padding:20px 24px;align-items:start}
+.p{display:grid;justify-items:center;gap:12px;min-width:0}
+.marco{position:relative;overflow:hidden;border-radius:16px;background:#121C27;box-shadow:0 0 0 5px #0F1923}
+.marco iframe{border:0;display:block;transform-origin:0 0;pointer-events:none}
+.marco.vacio::after{content:'Aquí verás su pantalla cuando abra el enlace';position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:32px;background:#121C27;color:#C9D6E2;font:700 17px/1.45 var(--sans)}
+.nota{font:15px/1.45 var(--sans);color:var(--muted);text-align:center}
+.l{display:grid;gap:14px;min-width:0}.tj{display:grid;gap:12px;padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:17px;line-height:1.5}
+.tj input,.tj select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:15px var(--sans);padding:0 12px}
+.f{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.g{grid-template-columns:minmax(0,1fr);padding:14px}.t{padding:12px 14px}}
+</style></head><body>
+<header class="t"><h1>Acompañar en vivo</h1><p id="est"></p></header>
+<main class="g">
+<section class="p" aria-label="Pantalla de la residente"><div id="marco" class="marco"></div><div id="modos"></div><p id="nota" class="nota"></p></section>
+<section class="l">
+<div class="tj" id="ahora" hidden><h2 id="lug"></h2><p id="det"></p></div>
+<div class="tj"><h2>Llevarla a otra parte</h2><label class="sr" for="ir">Lectura o clase</label><select id="ir"><option value="">Elige una lectura o clase</option></select></div>
+<div class="tj"><h2>Enlace para ella</h2><p>Solo tiene que abrirlo una vez: después, cada vez que entre al curso o al examen desde ese dispositivo, aparecerá aquí. No lo abras tú.</p>
+<input id="enl" readonly aria-label="Enlace para la residente"><div class="f"><button type="button" class="btn solid" id="cop">Copiar enlace</button><button type="button" class="btn" id="nue">Nueva sala</button></div></div>
+<div class="tj"><div class="f"><a class="btn" href="examen.html#tutor">Vista del examen</a><a class="btn" href="index.html">Programa</a></div></div>
+</section></main>
+<script src="sala.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K='neuro-examen-tutor2',SES=['Introducción y generalidades','Neurofisiología fundamental','Nervio, unión neuromuscular y músculo','Médula espinal y vías sensitivas','Vías motoras y síndromes medulares','Tallo, formación reticular y conciencia','Pares craneales y sistemas sensoriales','Cerebelo y ganglios basales','Diencéfalo y sistema autónomo','Corteza e irrigación cerebral','Sistema límbico y memoria','Meninges y hemorragias','Ventrículos, LCR y cierre'],CLASES=7;
+function lee(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function guarda(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var cod=lee(K);if(typeof cod!=='string'){cod=nuevoCodigo();guarda(K,cod)}
+var E=null,Z={},visto=0,est='buscando',sala,listo=false,esc=1,marco=$('marco'),fr;
+function espejo(){if(fr)fr.remove();listo=false;fr=document.createElement('iframe');fr.title='Pantalla de la residente en vivo';fr.src='index.html?espejo';marco.insertBefore(fr,marco.firstChild);mide()}
+function mide(){marco.classList.toggle('vacio',!E);var W=E?E.W:390,A=E?E.H:780,s=marco.parentNode,ch=Math.max(420,innerWidth>900?innerHeight-190:innerHeight*.74);esc=Math.min(s.clientWidth/W,ch/A,1.15);
+  fr.style.width=W+'px';fr.style.height=A+'px';fr.style.transform='scale('+esc+')';marco.style.width=W*esc+'px';marco.style.height=A*esc+'px'}
+function pasa(m){if(listo)fr.contentWindow.postMessage(m,'*')}
+function num(x,a,b){return typeof x==='number'&&x>=a&&x<=b}
+function valido(d){return d&&/^[\w-]{0,40}$/.test(d.h)&&num(d.W,200,6000)&&num(d.H,200,6000)&&num(d.y,0,1e6)&&[d.det,d.figs,d.leidas].every(Array.isArray)&&(!d.clase||Array.isArray(d.clase))}
+function entra(k,d,h){
+  if(k==='curso'&&valido(d)){E=d;visto=Math.max(visto,Math.min(+h||0,Date.now()));mide();pasa({curso:d});lado();estado()}
+  else if(/^z\d$/.test(k)){Z[k]=d;pasa({zona:[+k[1],d]})}
+  else if(k==='dedo'&&Array.isArray(d))pasa({dedo:d})
+  else if(k==='estado'&&d&&!d.oc&&!(Date.now()-lee('neuro-tutor-cambio')<6000)){guarda('neuro-tutor-cambio',Date.now());location.href='examen.html#tutor'}}
+function envia(k,d,g){sala.envia(k,d,g)}
+function une(){if(sala)sala.cierra();sala=Sala(cod,'t',entra,function(e){est=e;estado()});envia('aqui',1,true);$('enl').value=new URL('index.html?sala='+cod,location.href).href}
+function estado(){var x=$('est'),v=Date.now()-visto<25000,t=v?(E.oc?'Conectada, con otra pestaña al frente':'En vivo'):est==='bloqueado'?'Este sitio bloquea la conexión en vivo':est==='ocupada'?'La sala ya está abierta en otra pestaña o dispositivo':est==='sin-cifrado'?'Abre la página con https':est==='buscando'?'Conectando…':visto?'Sin señal desde las '+new Date(visto).toLocaleTimeString('es',{hour:'numeric',minute:'2-digit'}):'Sala lista. Esperando a que abra el enlace';
+  x.textContent=t;x.className=v?'si':est==='ok'||est==='buscando'?'':'mal';
+  $('nota').textContent=est==='bloqueado'?'Este alojamiento no permite conexiones a otros servidores. Sube la carpeta completa a GitHub Pages, como SIN FILTRO, y ábrela desde allí.':E?'El círculo amarillo es su dedo; el verde, tú. No puedes responder por ella.':''}
+function lado(){$('ahora').hidden=!E;if(!E)return;var m=/^(sesion|clase)-(\d+)$/.exec(E.h),n=m&&+m[2];
+  $('lug').textContent=m&&SES[n-1]?(m[1]==='clase'?'Clase ':'Lectura ')+n+' · '+SES[n-1]:E.h==='diagnostico'?'Diagnóstico inicial':'En el programa';
+  $('det').textContent=(E.clase?'Parte '+(E.clase[0]+1)+', paso '+(E.clase[1]+1)+'. ':'')+'Ha marcado '+E.leidas.length+' de 13 lecturas como leídas.'}
+[['Clases animadas','clase',CLASES],['Lecturas','sesion',13]].forEach(function(g){var o=document.createElement('optgroup');o.label=g[0];for(var i=1;i<=g[2];i++)o.appendChild(new Option(i+' · '+SES[i-1],g[1]+'-'+i));$('ir').appendChild(o)});
+[['Programa','programa'],['Examen','examen']].forEach(function(o){$('ir').appendChild(new Option(o[0],o[1]))});
+$('ir').onchange=function(){if(this.value)envia('ir',this.value);this.value=''};
+$('enl').onclick=function(){this.select()};
+$('cop').onclick=function(){var b=this;function ya(t){b.textContent=t;setTimeout(function(){b.textContent='Copiar enlace'},2200)}
+  function plan(){$('enl').select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ya(ok?'Copiado':'Cópialo a mano')}
+  try{navigator.clipboard.writeText($('enl').value).then(function(){ya('Copiado')},plan)}catch(e){plan()}};
+$('nue').onclick=function(){if(!confirm('El enlace anterior dejará de servir y tendrás que mandarle uno nuevo. ¿Crear otra sala?'))return;cod=nuevoCodigo();guarda(K,cod);E=null;Z={};visto=0;une();espejo();lado();estado()};
+addEventListener('message',function(e){if(e.source===fr.contentWindow&&e.data&&e.data.espejo){listo=true;if(E)pasa({curso:E});for(var k in Z)pasa({zona:[+k[1],Z[k]]})}});
+addEventListener('resize',mide);
+une();espejo();Guia.dirige(marco,$('modos'),function(){return esc},function(k,d){envia(k,d)});lado();estado();
+setInterval(function(){envia('aqui',1,true);estado()},6000);
+})();
+</script>
+</body></html>

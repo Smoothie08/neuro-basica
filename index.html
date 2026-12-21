@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuro básica lecturas</title>
+<meta name="claude:search" content="Sitio de lectura en español con las trece lecciones de texto de un curso de neurociencias básicas para una rotación de neurología. Se elige una sesión del programa y se lee su lección, con secciones núcleo numeradas, lecturas opcionales plegables, glosario emergente y marca de leída. Diseño editorial sobrio en azul mate con tipografía serif de lectura.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="bar" aria-label="Navegación"><div class="wrap barin">
+<a class="brand" href="#programa">Neuro básica</a>
+<label class="sr" for="jump">Ir a una sesión</label>
+<select id="jump"><option value="">Programa de lecturas</option><option value="1">01 · Introducción y generalidades del sistema nervioso</option><option value="2">02 · Neurofisiología fundamental</option><option value="3">03 · Nervio periférico, unión neuromuscular y músculo</option><option value="4">04 · Médula espinal y vías sensitivas</option><option value="5">05 · Vías motoras y síndromes medulares</option><option value="6">06 · Tallo encefálico, formación reticular y conciencia</option><option value="7">07 · Pares craneales y sistemas sensoriales especiales</option><option value="8">08 · Cerebelo, ganglios basales y control del movimiento</option><option value="9">09 · Diencéfalo y sistema nervioso autónomo</option><option value="10">10 · Corteza cerebral e irrigación cerebral</option><option value="11">11 · Sistema límbico, memoria y comportamiento</option><option value="12">12 · Meninges, senos durales y hemorragias intracraneales</option><option value="13">13 · Sistema ventricular, LCR y cierre integrador</option></select>
+</div><div id="progress"></div></nav>
+<section id="home">
+<header class="hero"><div class="wrap">
+<p class="eyebrow">Curso de 13 sesiones · Lecturas</p>
+<h1>Entender el sistema nervioso <em>antes de entrar a la sala</em></h1>
+<p class="sub">Trece lecturas, una por clase, de lo más pequeño a lo más grande: de la neurona a las meninges. Cada una se lee en media hora o menos.</p>
+<div class="track"><div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="trackmsg">Aún no has marcado ninguna lectura como leída.</span></div>
+</div></header>
+<div class="wrap">
+<div id="learnhome" class="learnhome"></div>
+<a class="classcta" href="examen.html"><span>Examen</span><strong>Lecciones 1 a 3 · 25 preguntas animadas</strong></a>
+<ol class="list"><li><a class="row" href="#sesion-1" data-n="1"><span class="n">01</span><span class="when">Lun 14 dic</span><strong>Introducción y generalidades del sistema nervioso</strong><span class="lead">Organización anatómica y funcional, células, sustancia gris y blanca, y el vocabulario del curso.</span><span class="meta">15 min de lectura · 1 opcional</span></a></li><li><a class="row" href="#sesion-2" data-n="2"><span class="n">02</span><span class="when">Mié 16 dic</span><strong>Neurofisiología fundamental</strong><span class="lead">Cómo se genera la señal nerviosa, cómo viaja y cómo pasa de una célula a otra.</span><span class="meta">10 min de lectura · 1 opcional</span></a></li><li><a class="row" href="#sesion-3" data-n="3"><span class="n">03</span><span class="when">Sáb 19 dic</span><strong>Nervio periférico, unión neuromuscular y músculo</strong><span class="lead">Los cuatro eslabones de la orden motora y cómo distinguir cuál falla.</span><span class="meta">10 min de lectura · 1 opcional</span></a></li><li><a class="row" href="#sesion-4" data-n="4"><span class="n">04</span><span class="when">Lun 21 dic</span><strong>Médula espinal y vías sensitivas</strong><span class="lead">Anatomía externa e interna, segmentos, irrigación y las dos vías que suben la sensibilidad.</span><span class="meta">15 min de lectura</span></a></li><li><a class="row" href="#sesion-5" data-n="5"><span class="n">05</span><span class="when">Mar 22 dic</span><strong>Vías motoras y síndromes medulares</strong><span class="lead">La neurona motora superior e inferior, la vía piramidal y lo que ocurre cuando la médula se lesiona.</span><span class="meta">20 min de lectura</span></a></li><li><a class="row" href="#sesion-6" data-n="6"><span class="n">06</span><span class="when">Mié 23 dic</span><strong>Tallo encefálico, formación reticular y conciencia</strong><span class="lead">Las tres partes del tallo, su irrigación, los síndromes alternos y la evaluación de la conciencia.</span><span class="meta">25 min de lectura · 22 opcionales</span></a></li><li><a class="row" href="#sesion-7" data-n="7"><span class="n">07</span><span class="when">Sáb 26 dic</span><strong>Pares craneales y sistemas sensoriales especiales</strong><span class="lead">Los doce pares por nivel del tallo, sus reflejos, la vía visual y la olfacción.</span><span class="meta">15 min de lectura · 1 opcional</span></a></li><li><a class="row" href="#sesion-8" data-n="8"><span class="n">08</span><span class="when">Lun 28 dic</span><strong>Cerebelo, ganglios basales y control del movimiento</strong><span class="lead">Coordinación, selección del movimiento y sus síndromes.</span><span class="meta">15 min de lectura · 2 opcionales</span></a></li><li><a class="row" href="#sesion-9" data-n="9"><span class="n">09</span><span class="when">Mar 29 dic</span><strong>Diencéfalo y sistema nervioso autónomo</strong><span class="lead">Tálamo, hipotálamo, equilibrio del agua, temperatura y control autonómico.</span><span class="meta">25 min de lectura · 9 opcionales</span></a></li><li><a class="row" href="#sesion-10" data-n="10"><span class="n">10</span><span class="when">Mié 30 dic</span><strong>Corteza cerebral e irrigación cerebral</strong><span class="lead">Lóbulos y funciones superiores, y los territorios arteriales con sus síndromes.</span><span class="meta">25 min de lectura · 4 opcionales</span></a></li><li><a class="row" href="#sesion-11" data-n="11"><span class="n">11</span><span class="when">Vie 1 ene</span><strong>Sistema límbico, memoria y comportamiento</strong><span class="lead">Cómo se forman los recuerdos, la emoción, la recompensa y sus síndromes.</span><span class="meta">30 min de lectura · 5 opcionales</span></a></li><li><a class="row" href="#sesion-12" data-n="12"><span class="n">12</span><span class="when">Sáb 2 ene</span><strong>Meninges, senos durales y hemorragias intracraneales</strong><span class="lead">Las cubiertas del sistema nervioso, sus espacios y lo que ocurre cuando se llenan de sangre o se inflaman.</span><span class="meta">25 min de lectura · 2 opcionales</span></a></li><li><a class="row" href="#sesion-13" data-n="13"><span class="n">13</span><span class="when">Lun 4 ene</span><strong>Sistema ventricular, LCR y cierre integrador</strong><span class="lead">Producción y circulación del LCR, hidrocefalias y un repaso de localización de todo el curso.</span><span class="meta">30 min de lectura · 2 opcionales</span></a></li></ol>
+<p class="foot">Del 14 de diciembre de 2026 al 4 de enero de 2027. Textos de los módulos de Neurociencias del Dr. Reymond Rodríguez, reorganizados por sesión. Las secciones marcadas como nuevas se añadieron para cubrir el programa. Las secciones numeradas de cada lectura son las que se trabajan en clase; las opcionales van al final. <a href="vivo.html">Acompañar en vivo (tutor)</a></p>
+</div>
+</section>
+<main class="wrap">
+<article id="lesson" hidden></article>
+<div id="lessonend" class="lessonend" hidden>
+<a id="next" class="nextcard" href="#programa"><span id="nextlabel">Siguiente lectura</span><strong id="nexttitle"></strong></a>
+<div class="endrow"><button type="button" id="markread" class="btn solid">Marcar como leída</button><a id="prev" class="btn" href="#programa">Anterior</a><a class="btn" href="#programa">Programa</a></div>
+</div>
+</main>
+<div id="termpop" class="termpop" role="dialog" aria-live="polite" hidden><strong id="termname"></strong><p id="termdef"></p><button type="button" id="termclose" class="btn">Cerrar</button></div>
+<script src="viz.js"></script>
+<script src="stage.js"></script>
+<script src="learn.js"></script>
+<script src="site.js"></script>
+<script src="sala.js"></script>
+<script src="vivo.js"></script>
+</body>
+</html>
